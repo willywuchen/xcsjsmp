@@ -306,8 +306,8 @@ export default function App() {
       )
     }]);
 
-    // Check for "Demand Upgrade" trigger (10 days)
-    if (aiConfig.duration === '10天') {
+    // Demand Upgrade logic for all submissions
+    {
       // Stage 1: Feedback (Deep Mining)
       setTimeout(() => {
         setChatHistory(prev => [...prev, { 
@@ -805,7 +805,7 @@ const handleCompanyClick = () => {
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-base font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">AI 定制线路</span>
+                  <span className="text-base font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">线路定制</span>
                   <p className="text-[10px] text-gray-400 font-medium">专属您的定制旅行专家</p>
                 </div>
               </div>
@@ -1068,11 +1068,11 @@ const handleCompanyClick = () => {
 
         <div className="flex gap-2 mb-3 overflow-x-auto no-scrollbar py-1">
           <button 
-            onClick={() => triggerCard('contact')}
-            className="flex items-center gap-1.5 bg-white border border-blue-100 text-blue-600 px-4 py-1.5 rounded-xl text-xs font-bold shadow-sm active:bg-blue-50 whitespace-nowrap"
+            onClick={() => setShowCustomizer(true)}
+            className="flex items-center gap-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold shadow-md active:scale-95 transition-transform whitespace-nowrap"
           >
-            <Phone className="w-3.5 h-3.5" />
-            <span>联系我</span>
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>线路定制咨询</span>
           </button>
           <button 
             onClick={() => setSecondaryPage('service_list')}
@@ -1080,13 +1080,6 @@ const handleCompanyClick = () => {
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>精选橱窗</span>
-          </button>
-          <button 
-            onClick={() => setShowCustomizer(true)}
-            className="flex items-center gap-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold shadow-md active:scale-95 transition-transform whitespace-nowrap"
-          >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>AI线路定制</span>
           </button>
         </div>
         
@@ -1711,7 +1704,7 @@ const handleCompanyClick = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-bold text-gray-900">AI 行程定制</h2>
-                    <p className="text-xs text-gray-400 mt-1">告诉大明您的偏好，5秒生成专属方案</p>
+                    <p className="text-xs text-gray-400 mt-1">告诉我您的行程偏好，我将为您定制专属旅行线路</p>
                   </div>
                   <button onClick={() => setShowCustomizer(false)} className="w-8 h-8 bg-gray-50 rounded-full flex items-center justify-center">
                     <X className="w-4 h-4 text-gray-400" />
@@ -1793,7 +1786,7 @@ const handleCompanyClick = () => {
                     onClick={handleAiSubmit}
                     className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-4 rounded-2xl text-base font-bold shadow-xl active:scale-[0.98] transition-transform"
                   >
-                    立即生成定制方案
+                    确定
                   </button>
                 </div>
               </div>
