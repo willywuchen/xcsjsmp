@@ -270,7 +270,8 @@ export default function App() {
     duration: '3天',
     companions: '朋友出行',
     style: '经典必去',
-    phoneNumber: '18585866935'
+    phoneNumber: '18585866935',
+    otherRequirements: ''
   });
 
   const servicesRef = React.useRef<HTMLDivElement>(null);
@@ -301,6 +302,8 @@ export default function App() {
             <div>{aiConfig.style}</div>
             <div className="text-white/60">联系电话：</div>
             <div>{aiConfig.phoneNumber}</div>
+            <div className="text-white/60">其他需求：</div>
+            <div className="break-all">{aiConfig.otherRequirements.trim() || '想体验贵州的非遗文化'}</div>
           </div>
         </div>
       )
@@ -805,7 +808,7 @@ const handleCompanyClick = () => {
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-base font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">线路定制</span>
+                  <span className="text-base font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">线路定制咨询</span>
                   <p className="text-[10px] text-gray-400 font-medium">专属您的定制旅行专家</p>
                 </div>
               </div>
@@ -1075,11 +1078,11 @@ const handleCompanyClick = () => {
             <span>线路定制咨询</span>
           </button>
           <button 
-            onClick={() => setSecondaryPage('service_list')}
-            className="flex items-center gap-1.5 bg-white border border-amber-100 text-amber-600 px-4 py-1.5 rounded-xl text-xs font-bold shadow-sm active:bg-amber-50 whitespace-nowrap"
+            onClick={() => triggerCard('contact')}
+            className="flex items-center gap-1.5 bg-white border border-blue-100 text-blue-600 px-4 py-1.5 rounded-xl text-xs font-bold shadow-sm active:bg-blue-50 bg-white whitespace-nowrap"
           >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>精选橱窗</span>
+            <Phone className="w-3.5 h-3.5" />
+            <span>联系我</span>
           </button>
         </div>
         
@@ -1780,6 +1783,20 @@ const handleCompanyClick = () => {
                         </button>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Other Requirements */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+                      <div className="w-1 h-3 bg-blue-500 rounded-full"></div>
+                      其他需求
+                    </label>
+                    <textarea 
+                      placeholder="想体验贵州的非遗文化"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-xl p-3 text-xs outline-none focus:border-blue-300 transition-colors resize-none h-20 placeholder-gray-400 text-gray-700"
+                      value={aiConfig.otherRequirements}
+                      onChange={(e) => setAiConfig({...aiConfig, otherRequirements: e.target.value})}
+                    />
                   </div>
 
                   <button 
