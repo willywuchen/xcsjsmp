@@ -246,7 +246,7 @@ export default function App() {
   const [showDynamics, setShowDynamics] = useState(false);
   const [showProducts, setShowProducts] = useState(false);
   const [activeCards, setActiveCards] = useState<string[]>([]);
-  const [chatHistory, setChatHistory] = useState<{type: 'user' | 'bot', content: string | React.ReactNode}[]>([]);
+  const [chatHistory, setChatHistory] = useState<{type: 'user' | 'bot' | 'system', id?: string, content: string | React.ReactNode}[]>([]);
   const [isHumanActive, setIsHumanActive] = useState(false);
   
   // New States
@@ -337,54 +337,72 @@ export default function App() {
         setIsHumanActive(true);
         setChatHistory(prev => {
           const finishedLoadingHistory = prev.filter(msg => msg.id !== 'custom-loading');
-          return [...finishedLoadingHistory, { 
-            type: 'bot', 
-            content: (
-              <div className="space-y-4 py-1.5 animate-fadeIn">
-                {/* Clean Header */}
-                <div className="flex items-center gap-2 text-blue-600">
-                  <Sparkles className="w-4 h-4 animate-pulse" />
-                  <span className="text-sm font-black tracking-tight">专属行程定制中</span>
-                </div>
+          return [
+            ...finishedLoadingHistory, 
+            { 
+              type: 'bot', 
+              content: (
+                <div className="space-y-4 py-1.5 animate-fadeIn">
+                  {/* Clean Header */}
+                  <div className="flex items-center gap-2 text-blue-600">
+                    <Sparkles className="w-4 h-4 animate-pulse" />
+                    <span className="text-sm font-black tracking-tight">专属行程定制中</span>
+                  </div>
 
-                {/* Simplified Status Desk */}
-                <div className="flex items-center gap-3 bg-gray-50/80 p-3 rounded-xl border border-gray-100">
-                  <div className="relative">
-                    <img 
-                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" 
-                      className="w-11 h-11 rounded-xl object-cover border-2 border-white shadow-sm"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white">
-                      <div className="w-full h-full bg-green-400 rounded-full animate-ping opacity-75" />
+                  {/* Simplified Status Desk */}
+                  <div className="flex items-center gap-3 bg-gray-50/80 p-3 rounded-xl border border-gray-100">
+                    <div className="relative">
+                      <img 
+                        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" 
+                        className="w-11 h-11 rounded-xl object-cover border-2 border-white shadow-sm"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white">
+                        <div className="w-full h-full bg-green-400 rounded-full animate-ping opacity-75" />
+                      </div>
                     </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-bold text-gray-900">专属定制师：李大明</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">专属行程正在深度定制中</p>
+                    </div>
+                    <span className="text-[10px] text-green-600 font-bold bg-green-50 px-2.5 py-0.5 rounded-full">定制中</span>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-gray-900">专属定制师：李大明</p>
-                    <p className="text-[10px] text-gray-400 mt-0.5">专属行程正在深度定制中</p>
-                  </div>
-                  <span className="text-[10px] text-green-600 font-bold bg-green-50 px-2.5 py-0.5 rounded-full">定制中</span>
+
+                  {/* Extremely Clean Text */}
+                  <p className="text-xs text-gray-700 leading-relaxed font-semibold">
+                    为您启动了专属绿色通道，资深定制师 李大明 已接单并为您开展专属定制。
+                  </p>
+                  <p className="text-xs text-gray-600 leading-relaxed font-medium">
+                    预计 <span className="text-blue-600 font-black px-1.5 bg-blue-50/50 rounded">30分钟内</span> 会与您取得联系。请留意接听电话，您的惊喜行程即将送达。
+                  </p>
+
+                  {/* Call Action button */}
+                  <button 
+                    onClick={() => window.location.href = `tel:18585866935`}
+                    className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>直接联系定制师</span>
+                  </button>
                 </div>
-
-                {/* Extremely Clean Text */}
-                <p className="text-xs text-gray-700 leading-relaxed font-semibold">
-                  为您启动了专属绿色通道，资深定制师 李大明 已接单并为您开展专属定制。
-                </p>
-                <p className="text-xs text-gray-600 leading-relaxed font-medium">
-                  预计 <span className="text-blue-600 font-black px-1.5 bg-blue-50/50 rounded">30分钟内</span> 会与您取得联系。请留意接听电话，您的惊喜行程即将送达。
-                </p>
-
-                {/* Call Action button */}
-                <button 
-                  onClick={() => window.location.href = `tel:18585866935`}
-                  className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>直接联系定制师</span>
-                </button>
-              </div>
-            ) 
-          }];
+              ) 
+            },
+            {
+              type: 'system',
+              content: (
+                <div className="flex flex-col items-center gap-1.5 py-3 px-4 bg-[#F2FBF5]/90 border border-green-100/70 rounded-2xl mx-auto my-4 max-w-[90%] shadow-sm text-center animate-fadeIn">
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span className="text-xs text-green-800 font-bold">专属人工对话通道已开启</span>
+                  </div>
+                  <p className="text-[10px] text-green-600 font-medium">您现在可以直接与专属定制师李大明在线即时沟通需求</p>
+                </div>
+              )
+            }
+          ];
         });
 
         setTimeout(() => {
@@ -828,47 +846,39 @@ const handleCompanyClick = () => {
         </motion.div>
 
         {/* Dynamic Chat History */}
-        {chatHistory.map((msg, idx) => (
-          <motion.div 
-            key={idx}
-            initial={{ opacity: 0, x: msg.type === 'user' ? 20 : -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className={`flex items-start gap-2 ${msg.type === 'user' ? 'flex-row-reverse' : ''}`}
-          >
-            {msg.type === 'bot' ? (
-              <img 
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" 
-                alt="Mini Avatar" 
-                className="w-8 h-8 rounded-full object-cover shrink-0"
-                referrerPolicy="no-referrer"
-              />
-            ) : (
-              <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-[10px] font-bold shrink-0">
-                ME
+        {chatHistory.map((msg, idx) => {
+          if (msg.type === 'system') {
+            return (
+              <div key={idx} className="w-full">
+                {msg.content}
               </div>
-            )}
-            <div className={`${msg.type === 'user' ? 'bg-blue-500 text-white rounded-tr-none' : 'bg-white text-gray-700 rounded-tl-none border border-gray-50'} px-4 py-2 rounded-2xl shadow-sm max-w-[85%] leading-relaxed text-sm`}>
-              {msg.content}
-            </div>
-          </motion.div>
-        ))}
-
-        {isHumanActive && (
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center gap-1.5 py-3 px-4 bg-[#F2FBF5]/90 border border-green-100/70 rounded-2xl mx-auto my-4 max-w-[90%] shadow-sm text-center"
-          >
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              <span className="text-xs text-green-800 font-bold">专属人工对话通道已开启</span>
-            </div>
-            <p className="text-[10px] text-green-600 font-medium">您现在可以直接与专属定制师李大明在线即时沟通需求</p>
-          </motion.div>
-        )}
+            );
+          }
+          return (
+            <motion.div 
+              key={idx}
+              initial={{ opacity: 0, x: msg.type === 'user' ? 20 : -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className={`flex items-start gap-2 ${msg.type === 'user' ? 'flex-row-reverse' : ''}`}
+            >
+              {msg.type === 'bot' ? (
+                <img 
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" 
+                  alt="Mini Avatar" 
+                  className="w-8 h-8 rounded-full object-cover shrink-0"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-[10px] font-bold shrink-0">
+                  ME
+                </div>
+              )}
+              <div className={`${msg.type === 'user' ? 'bg-blue-500 text-white rounded-tr-none' : 'bg-white text-gray-700 rounded-tl-none border border-gray-50'} px-4 py-2 rounded-2xl shadow-sm max-w-[85%] leading-relaxed text-sm`}>
+                {msg.content}
+              </div>
+            </motion.div>
+          );
+        })}
 
         {/* Triggered Cards */}
         {activeCards.map((cardType, index) => (
