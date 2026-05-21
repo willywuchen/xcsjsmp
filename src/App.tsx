@@ -247,6 +247,7 @@ export default function App() {
   const [showProducts, setShowProducts] = useState(false);
   const [activeCards, setActiveCards] = useState<string[]>([]);
   const [chatHistory, setChatHistory] = useState<{type: 'user' | 'bot', content: string | React.ReactNode}[]>([]);
+  const [isHumanActive, setIsHumanActive] = useState(false);
   
   // New States
   const [secondaryPage, setSecondaryPage] = useState<'none' | 'service_list' | 'product_detail' | 'cart' | 'checkout' | 'success' | 'dynamics_list' | 'dynamic_detail'>('none');
@@ -309,12 +310,13 @@ export default function App() {
       )
     }]);
 
-    // Demand Upgrade logic for all submissions
+    // Demand Upgrade logic for all submissions (Simplified Strategy A)
     {
-      // Stage 1: Feedback (Deep Mining)
+      // Stage 1: Loading Feedback
       setTimeout(() => {
         setChatHistory(prev => [...prev, { 
           type: 'bot', 
+          id: 'custom-loading',
           content: (
             <div className="flex items-center gap-3 py-1">
               <div className="relative w-5 h-5">
@@ -324,82 +326,71 @@ export default function App() {
                   className="absolute inset-0 border-2 border-blue-500 border-t-transparent rounded-full"
                 />
               </div>
-              <span className="text-sm font-medium text-blue-600 animate-pulse">正在为您深度挖掘极致路线...</span>
+              <span className="text-sm font-medium text-blue-600 animate-pulse">正在为您深度定制专属旅行线路...</span>
             </div>
           ) 
         }]);
       }, 600);
 
-      // Stage 2: Reversal (Upgrade Announcement)
+      // Stage 2: Final simplified response block after 2.2s (smoothly replaces loading status)
       setTimeout(() => {
-        setChatHistory(prev => [...prev, { 
-          type: 'bot', 
-          content: (
-            <div className="space-y-3 py-1">
-              <div className="flex items-center gap-2 text-indigo-600">
-                <Award className="w-5 h-5 animate-bounce" />
-                <span className="text-sm font-black tracking-tight">需求升舱 · 专属通道已启动</span>
-              </div>
-              <p className="text-xs leading-relaxed text-gray-700 font-bold">
-                检测到您的需求极具独特性，AI 已自动为您接通<span className="text-indigo-600">【资深定制师】</span>绿色通道。专人专家为您手工编排。
-              </p>
-              <div className="h-0.5 w-full bg-indigo-50 overflow-hidden rounded-full">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 2 }}
-                  className="h-full bg-indigo-500"
-                />
-              </div>
-            </div>
-          ) 
-        }]);
-      }, 3000);
-
-      // Stage 3 & 4: Commitment & Final Promise
-      setTimeout(() => {
-        setChatHistory(prev => [...prev, { 
-          type: 'bot', 
-          content: (
-            <div className="space-y-4 py-1">
-              <div className="flex items-center gap-3 bg-gray-50 p-2.5 rounded-xl border border-gray-100">
-                <div className="relative">
-                  <img 
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" 
-                    className="w-12 h-12 rounded-xl object-cover border-2 border-white shadow-sm"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
-                    <div className="w-1 h-1 bg-white rounded-full animate-ping" />
-                  </div>
+        setIsHumanActive(true);
+        setChatHistory(prev => {
+          const finishedLoadingHistory = prev.filter(msg => msg.id !== 'custom-loading');
+          return [...finishedLoadingHistory, { 
+            type: 'bot', 
+            content: (
+              <div className="space-y-4 py-1.5 animate-fadeIn">
+                {/* Clean Header */}
+                <div className="flex items-center gap-2 text-blue-600">
+                  <Sparkles className="w-4 h-4 animate-pulse" />
+                  <span className="text-sm font-black tracking-tight">专属行程定制中</span>
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold text-gray-900">线路专家：李大明</p>
-                    <span className="text-[9px] text-green-600 font-bold bg-green-100 px-1.5 py-0.5 rounded uppercase">响应中</span>
+
+                {/* Simplified Status Desk */}
+                <div className="flex items-center gap-3 bg-gray-50/80 p-3 rounded-xl border border-gray-100">
+                  <div className="relative">
+                    <img 
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" 
+                      className="w-11 h-11 rounded-xl object-cover border-2 border-white shadow-sm"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white">
+                      <div className="w-full h-full bg-green-400 rounded-full animate-ping opacity-75" />
+                    </div>
                   </div>
-                  <p className="text-[9px] text-gray-400 mt-0.5 whitespace-nowrap overflow-hidden">正在从库中调取私藏路线进行手工编排</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-bold text-gray-900">专属定制师：李大明</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">专属行程正在深度定制中</p>
+                  </div>
+                  <span className="text-[10px] text-green-600 font-bold bg-green-50 px-2.5 py-0.5 rounded-full">定制中</span>
                 </div>
+
+                {/* Extremely Clean Text */}
+                <p className="text-xs text-gray-700 leading-relaxed font-semibold">
+                  为您启动了专属绿色通道，资深定制师 李大明 已接单并为您开展专属定制。
+                </p>
+                <p className="text-xs text-gray-600 leading-relaxed font-medium">
+                  预计 <span className="text-blue-600 font-black px-1.5 bg-blue-50/50 rounded">30分钟内</span> 会与您取得联系。请留意接听电话，您的惊喜行程即将送达。
+                </p>
+
+                {/* Call Action button */}
+                <button 
+                  onClick={() => window.location.href = `tel:18585866935`}
+                  className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>直接联系定制师</span>
+                </button>
               </div>
+            ) 
+          }];
+        });
 
-              <p className="text-[12px] text-gray-700 leading-relaxed font-medium">
-                专家大明正在为您深度定制行程，预计<span className="text-blue-600 font-black px-1.5 bg-blue-50 rounded mx-0.5 whitespace-nowrap">30分钟内</span>会与您取得联系。请留意接听电话，惊喜行程即将为您送达。
-              </p>
-
-              <button 
-                onClick={() => window.location.href = `tel:18585866935`}
-                className="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-100 active:scale-95 transition-transform flex items-center justify-center gap-2"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>急需沟通？点此直接联系</span>
-              </button>
-            </div>
-          ) 
-        }]);
         setTimeout(() => {
           window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
         }, 100);
-      }, 6000);
+      }, 2200);
 
       return;
     }
@@ -522,7 +513,23 @@ const handleCompanyClick = () => {
 
     // Bot Logic
     setTimeout(() => {
-      if (userMsg === '你好') {
+      if (isHumanActive) {
+        // Human representative custom answers
+        const replies = [
+          `收到您的需求！我正为您进行人工规划。关于您提到的“${userMsg}”，我会特别在方案中进行设计。您对住宿标准有偏好吗（比如特色客栈还是高星酒店）？`,
+          `已经收到您的叮嘱啦，关于“${userMsg}”这项要求小李已经重点记下啦。这次出行您想尝尝贵州地道的酸汤鱼吗？我可以帮您做进美食指南中。`,
+          `非常好的建议！“${userMsg}”部分我这就融入在行程单中。您这次是希望行程节奏更加充实饱满，还是更加轻松佛系呢？`,
+          `收到，大明明白！随时听候您的意见，我这边正在人工为您编排专属大作，您对我们随行的导服和用车标准有什么要补充的吗？`,
+          `明白！随时沟通行程都可以安排修改。稍后为您手工编排出的精细方案，我会发送高品质互动链接到本对话中，您到时候可以随时与我聊方案的微调！`
+        ];
+        // Dynamic selection based on history counter
+        const humanReply = replies[chatHistory.filter(msg => msg.type === 'user').length % replies.length];
+
+        setChatHistory(prev => [...prev, { 
+          type: 'bot', 
+          content: humanReply
+        }]);
+      } else if (userMsg === '你好') {
         setChatHistory(prev => [...prev, { 
           type: 'bot', 
           content: "您好，你好！👋 我是行程规划师大明。欢迎来到多彩贵州！🌟 我可以带你游览各大景区，在大街小巷中寻找美食，体验贵州特色文化！有啥需求直接给我说。😊" 
@@ -846,6 +853,23 @@ const handleCompanyClick = () => {
           </motion.div>
         ))}
 
+        {isHumanActive && (
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center gap-1.5 py-3 px-4 bg-[#F2FBF5]/90 border border-green-100/70 rounded-2xl mx-auto my-4 max-w-[90%] shadow-sm text-center"
+          >
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              <span className="text-xs text-green-800 font-bold">专属人工对话通道已开启</span>
+            </div>
+            <p className="text-[10px] text-green-600 font-medium">您现在可以直接与专属定制师李大明在线即时沟通需求</p>
+          </motion.div>
+        )}
+
         {/* Triggered Cards */}
         {activeCards.map((cardType, index) => (
           <motion.div 
@@ -1090,7 +1114,7 @@ const handleCompanyClick = () => {
           <div className="flex-1 bg-[#F5F7FA] rounded-2xl px-4 py-2.5 flex items-center gap-2">
             <input 
               type="text" 
-              placeholder="向大明提问..." 
+              placeholder={isHumanActive ? "发送给定制师李大明..." : "向大明提问..."}
               className="bg-transparent border-none outline-none flex-1 text-sm text-gray-700"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
